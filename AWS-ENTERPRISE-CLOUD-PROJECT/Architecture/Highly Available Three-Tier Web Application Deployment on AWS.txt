@@ -1,0 +1,58 @@
+                              Users
+                                |
+                                |
+                                v
+                    Amazon CloudFront (CDN)
+                                |
+                                |
+                                v
+              Application Load Balancer (ALB)
+                     (Public Subnets)
+                                |
+                                |
+          ---------------------------------------
+          |                                     |
+          v                                     v
+   Auto Scaling Group                    Auto Scaling Group
+          |                                     |
+          v                                     v
+     EC2 Instance 1                     EC2 Instance 2
+     (Private Subnet)                   (Private Subnet)
+          |                                     |
+          |                                     |
+          ---------------+-----------------------
+                         |
+                         v
+                 Amazon RDS MySQL
+                 (Private Subnet)
+
+                         |
+                         v
+
+              AWS Secrets Manager
+          (Database Credentials Storage)
+
+
+Monitoring Layer:
+
+        EC2 + ALB
+            |
+            v
+      Amazon CloudWatch
+            |
+            v
+           SNS
+            |
+            v
+       Email Notifications
+
+
+
+Storage Layer:
+
+        Application Data
+              |
+              v
+       Amazon S3 Bucket
+   (Encryption + Versioning
+     + Lifecycle Policy)
